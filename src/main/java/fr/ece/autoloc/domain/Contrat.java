@@ -1,0 +1,25 @@
+package fr.ece.autoloc.domain;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDate;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "contrat")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Contrat {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idContrat;
+
+    private LocalDate dateSignature;
+
+    private BigDecimal montantTotal;
+
+    private Boolean valide;
+}
