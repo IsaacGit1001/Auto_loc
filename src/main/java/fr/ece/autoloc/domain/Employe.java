@@ -1,3 +1,4 @@
+
 package fr.ece.autoloc.domain;
 
 import jakarta.persistence.*;
@@ -21,4 +22,8 @@ public class Employe {
 
     @Enumerated(EnumType.STRING)
     private RoleEmploye role;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "agence_id_agence")
+    private Agence agence;
 }

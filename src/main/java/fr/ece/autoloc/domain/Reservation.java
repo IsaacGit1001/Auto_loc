@@ -1,3 +1,4 @@
+
 package fr.ece.autoloc.domain;
 
 import jakarta.persistence.*;
@@ -22,4 +23,19 @@ public class Reservation {
 
     @Enumerated(EnumType.STRING)
     private StatutReservation statut;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id_client")
+    private Client client;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "vehicule_id_vehicule")
+    private Vehicule vehicule;
+
+    @OneToOne(
+            mappedBy = "reservation",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY
+    )
+    private Contrat contrat;
 }
